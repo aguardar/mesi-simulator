@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 6%;
+    --foreground: 210 30% 88%;
+    --card: 220 25% 9%;
+    --card-foreground: 210 30% 88%;
+    --popover: 220 25% 9%;
+    --popover-foreground: 210 30% 88%;
+    --primary: 190 90% 50%;
+    --primary-foreground: 220 25% 6%;
+    --secondary: 220 20% 14%;
+    --secondary-foreground: 210 30% 85%;
+    --muted: 220 20% 12%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 190 90% 50%;
+    --accent-foreground: 220 25% 6%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 30% 95%;
+    --border: 220 20% 16%;
+    --input: 220 20% 16%;
+    --ring: 190 90% 50%;
+    --radius: 0.5rem;
+
+    /* MESI state colors */
+    --mesi-modified: 0 80% 58%;
+    --mesi-exclusive: 217 85% 58%;
+    --mesi-shared: 150 70% 45%;
+    --mesi-invalid: 220 15% 32%;
+
+    /* Cyber accent */
+    --cyber-primary: 190 90% 50%;
+    --cyber-dim: 190 50% 25%;
+
+    /* Glow effects */
+    --shadow-cyber: 0 0 12px hsl(190 90% 50% / 0.35);
+    --shadow-cyber-strong: 0 0 24px hsl(190 90% 50% / 0.5);
+    --shadow-mesi-m: 0 0 12px hsl(0 80% 58% / 0.4);
+    --shadow-mesi-e: 0 0 12px hsl(217 85% 58% / 0.4);
+    --shadow-mesi-s: 0 0 12px hsl(150 70% 45% / 0.4);
+
+    /* Gradients */
+    --gradient-bus: linear-gradient(90deg, transparent, hsl(190 90% 50% / 0.6), transparent);
+    --gradient-card: linear-gradient(135deg, hsl(220 25% 10%), hsl(220 25% 8%));
+    --gradient-header: linear-gradient(180deg, hsl(220 25% 10%), hsl(220 25% 6%));
+
+    /* Grid pattern for PCB aesthetic */
+    --pcb-grid: linear-gradient(hsl(220 20% 10%) 1px, transparent 1px),
+                linear-gradient(90deg, hsl(220 20% 10%) 1px, transparent 1px);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer utilities {
+  .pcb-grid {
+    background-image: var(--pcb-grid);
+    background-size: 24px 24px;
+  }
+
+  .bus-active {
+    background: var(--gradient-bus);
+    background-size: 200% 100%;
+    animation: bus-flow 2s linear infinite;
+  }
+
+  .mesi-state-m {
+    color: hsl(var(--mesi-modified));
+    border-color: hsl(var(--mesi-modified) / 0.5);
+    background-color: hsl(var(--mesi-modified) / 0.1);
+  }
+
+  .mesi-state-e {
+    color: hsl(var(--mesi-exclusive));
+    border-color: hsl(var(--mesi-exclusive) / 0.5);
+    background-color: hsl(var(--mesi-exclusive) / 0.1);
+  }
+
+  .mesi-state-s {
+    color: hsl(var(--mesi-shared));
+    border-color: hsl(var(--mesi-shared) / 0.5);
+    background-color: hsl(var(--mesi-shared) / 0.1);
+  }
+
+  .mesi-state-i {
+    color: hsl(var(--mesi-invalid));
+    border-color: hsl(var(--mesi-invalid) / 0.5);
+    background-color: hsl(var(--mesi-invalid) / 0.08);
+  }
+
+  .glow-m { box-shadow: var(--shadow-mesi-m); }
+  .glow-e { box-shadow: var(--shadow-mesi-e); }
+  .glow-s { box-shadow: var(--shadow-mesi-s); }
+  .glow-cyber { box-shadow: var(--shadow-cyber); }
+  .glow-cyber-strong { box-shadow: var(--shadow-cyber-strong); }
+
+  .highlight-check {
+    box-shadow: 0 0 0 2px hsl(var(--cyber-primary) / 0.6);
+  }
+
+  .highlight-hit {
+    animation: flash-hit 0.6s ease-out;
+    box-shadow: 0 0 16px hsl(var(--mesi-shared) / 0.5);
+  }
+
+  .highlight-miss {
+    animation: flash-miss 0.6s ease-out;
+    box-shadow: 0 0 16px hsl(var(--destructive) / 0.4);
+  }
+
+  .cache-cell {
+    @apply border rounded-md px-2 py-1.5 text-xs font-mono transition-all duration-300;
+    min-width: 72px;
+  }
+
+  .connector-line {
+    width: 2px;
+    background: linear-gradient(180deg, hsl(var(--cyber-primary) / 0.3), hsl(var(--cyber-primary) / 0.1));
+  }
+
+  .connector-line-active {
+    width: 2px;
+    background: linear-gradient(180deg, hsl(var(--cyber-primary) / 0.8), hsl(var(--cyber-primary) / 0.4));
+    box-shadow: 0 0 8px hsl(var(--cyber-primary) / 0.4);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
